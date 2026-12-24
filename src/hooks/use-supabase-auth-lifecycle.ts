@@ -5,15 +5,17 @@ import { supabase } from '@/lib/supabase';
 
 export function useSupabaseAuthLifecycle(): void {
   useEffect(() => {
-    if (Platform.OS === 'web') {
+    const supabaseClient = supabase;
+
+    if (Platform.OS === 'web' || !supabaseClient) {
       return;
     }
 
     const updateAutoRefresh = (state: string | null | undefined) => {
       if (state === 'active') {
-        supabase.auth.startAutoRefresh();
+        supabaseClient.auth.startAutoRefresh();
       } else {
-        supabase.auth.stopAutoRefresh();
+        supabaseClient.auth.stopAutoRefresh();
       }
     };
 
@@ -22,7 +24,7 @@ export function useSupabaseAuthLifecycle(): void {
 
     return () => {
       subscription.remove();
-      supabase.auth.stopAutoRefresh();
+      supabaseClient.auth.stopAutoRefresh();
     };
   }, []);
 }

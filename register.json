@@ -1,0 +1,9 @@
+{
+    "id": "",
+    "fullName": "",
+    "email": "",
+    "passwordHash": "",
+    "salt": "",
+    "biometricEnabled": true,
+    "createdAt": ""
+  }
