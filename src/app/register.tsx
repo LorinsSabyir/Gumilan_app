@@ -17,7 +17,6 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { auth } from '@/lib/firebase';
-import { syncFirebaseProfile } from '@/lib/supabase-profile';
 
 export default function RegisterScreen() {
   const [fullName, setFullName] = useState('');
@@ -130,26 +129,11 @@ export default function RegisterScreen() {
         displayName: normalizedName,
       });
 
-      try {
-        await syncFirebaseProfile(credential.user, normalizedName);
-
-        Alert.alert(
-          'Registration Successful',
-          'Your account has been created and stored.',
-          [{ text: 'Continue', onPress: () => router.replace('/') }],
-        );
-      } catch (error) {
-        const message =
-          error instanceof Error
-            ? error.message
-            : 'The profile could not be stored in Supabase.';
-
-        Alert.alert(
-          'Account Created',
-          `Firebase account created, but Supabase storage failed: ${message}`,
-          [{ text: 'Continue', onPress: () => router.replace('/') }],
-        );
-      }
+      Alert.alert(
+        'Registration Successful',
+        'Your account has been created.',
+        [{ text: 'Continue', onPress: () => router.replace('/') }],
+      );
     } catch (error) {
       Alert.alert(
         'Registration Failed',

@@ -16,7 +16,6 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { auth } from '@/lib/firebase';
-import { syncFirebaseProfile } from '@/lib/supabase-profile';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
@@ -67,29 +66,12 @@ export default function LoginScreen() {
         password,
       );
 
-      try {
-        await syncFirebaseProfile(
-          credential.user,
-          credential.user.displayName?.trim() || '',
-        );
-
-        Alert.alert(
-          'Login Successful',
-          credential.user.displayName
-            ? `Welcome, ${credential.user.displayName}!`
-            : 'Welcome back!',
-        );
-      } catch (error) {
-        const message =
-          error instanceof Error
-            ? error.message
-            : 'The profile could not be stored in Supabase.';
-
-        Alert.alert(
-          'Login Succeeded',
-          `Firebase authentication worked, but Supabase storage failed: ${message}`,
-        );
-      }
+      Alert.alert(
+        'Login Successful',
+        credential.user.displayName
+          ? `Welcome, ${credential.user.displayName}!`
+          : 'Welcome back!',
+      );
     } catch (error) {
       Alert.alert('Login Failed', getLoginErrorMessage(error));
     } finally {
