@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+﻿import { router } from 'expo-router';
 import { FirebaseError } from 'firebase/app';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useState } from 'react';
@@ -89,11 +89,9 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.content}
         >
-          <View style={styles.logoContainer}>
-            <Text style={styles.logo}>G</Text>
-          </View>
 
-          <Text style={styles.title}>Welcome My Friend!</Text>
+
+          <Text style={styles.title}>Welcome School Head!</Text>
           <Text style={styles.subtitle}>
             School Head Accomplishment Monitoring System
           </Text>
