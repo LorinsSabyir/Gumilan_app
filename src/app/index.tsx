@@ -1,4 +1,5 @@
-﻿import { router } from 'expo-router';
+﻿import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
 import { FirebaseError } from 'firebase/app';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useState } from 'react';
@@ -81,6 +82,12 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <LinearGradient
+        colors={['#66A8F5', '#DDF7FF', '#58A6F7']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.keyboardView}
@@ -171,7 +178,7 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F4F7FB' },
+  container: { flex: 1, backgroundColor: '#DDF7FF' },
   keyboardView: { flex: 1 },
   content: {
     flexGrow: 1,
@@ -182,7 +189,7 @@ const styles = StyleSheet.create({
     width: 85,
     height: 85,
     borderRadius: 22,
-    backgroundColor: '#176B45',
+    backgroundColor: '#2B5282',
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',
@@ -192,7 +199,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#183B2B',
+    color: '#2B5282',
     textAlign: 'center',
   },
   subtitle: {
@@ -206,7 +213,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#333',
+    color: '#2B5282',
     marginBottom: 8,
     marginTop: 15,
   },
@@ -242,13 +249,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
   passwordToggleText: {
-    color: '#176B45',
+    color: '#2B5282',
     fontSize: 14,
     fontWeight: '600',
   },
   loginButton: {
     height: 53,
-    backgroundColor: '#176B45',
+    backgroundColor: '#2B5282',
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
@@ -262,5 +269,5 @@ const styles = StyleSheet.create({
     marginTop: 25,
   },
   registerText: { color: '#777', fontSize: 14 },
-  registerLink: { color: '#176B45', fontSize: 14, fontWeight: 'bold' },
+  registerLink: { color: '#2B5282', fontSize: 14, fontWeight: 'bold' },
 });

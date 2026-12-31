@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { router } from 'expo-router';
 import { FirebaseError } from 'firebase/app';
@@ -146,6 +147,12 @@ export default function RegisterScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <LinearGradient
+        colors={['#66A8F5', '#DDF7FF', '#58A6F7']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
       <ScrollView
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.content}
@@ -257,8 +264,8 @@ export default function RegisterScreen() {
             <Switch
               value={biometricEnabled}
               onValueChange={setBiometricEnabled}
-              trackColor={{ false: '#CDD6DF', true: '#83B89F' }}
-              thumbColor={biometricEnabled ? '#176B45' : '#FFFFFF'}
+              trackColor={{ false: '#CDD6DF', true: '#CDD6DF' }}
+              thumbColor={biometricEnabled ? '#2B5282' : '#FFFFFF'}
               disabled={isSubmitting}
             />
           </View>
@@ -294,15 +301,15 @@ export default function RegisterScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F4F7FB' },
+  container: { flex: 1, backgroundColor: '#DDF7FF' },
   content: {
     flexGrow: 1,
     justifyContent: 'center',
     padding: 25,
   },
   backButton: { alignSelf: 'flex-start', marginBottom: 35 },
-  backText: { color: '#176B45', fontSize: 15, fontWeight: '600' },
-  title: { fontSize: 28, fontWeight: 'bold', color: '#183B2B' },
+  backText: { color: '#2B5282', fontSize: 15, fontWeight: '600' },
+  title: { fontSize: 28, fontWeight: 'bold', color: '#2B5282' },
   subtitle: {
     fontSize: 14,
     color: '#777',
@@ -312,7 +319,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#333',
+    color: '#2B5282',
     marginBottom: 8,
     marginTop: 15,
   },
@@ -348,7 +355,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
   passwordToggleText: {
-    color: '#176B45',
+    color: '#2B5282',
     fontSize: 14,
     fontWeight: '600',
   },
@@ -364,7 +371,7 @@ const styles = StyleSheet.create({
   biometricDescription: { color: '#777', fontSize: 12, marginTop: 4 },
   registerButton: {
     height: 53,
-    backgroundColor: '#176B45',
+    backgroundColor: '#2B5282',
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
@@ -382,5 +389,5 @@ const styles = StyleSheet.create({
     marginTop: 25,
   },
   footerText: { color: '#777' },
-  loginLink: { color: '#176B45', fontWeight: 'bold' },
+  loginLink: { color: '#2B5282', fontWeight: 'bold' },
 });
